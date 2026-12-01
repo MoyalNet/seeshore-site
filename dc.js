@@ -247,6 +247,7 @@
           if (!r.ok) { if (!C.seed || SLUG !== C.slug) notFound(); return; }
           PAGE = r.page; OVR = r.site || {};
           var data = (EN ? r.page.en : r.page.he) || r.page.he || r.page.en;
+          if (C.over) data = Object.assign({}, data, C.over[EN ? 'en' : 'he'] || {});
           var props = {}; props[C.kind === 'trip' ? 'trip' : 'ev'] = data;
           mount(props, false);
           if (data && data.title) document.title = data.title + ' – See Shore Travel';
