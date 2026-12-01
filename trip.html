@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסע נשים לבאקו – See Shore Travel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html{background:#FBF8F2}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8A6A2F;outline-offset:3px}
+.serif{font-family:'Frank Ruhl Libre','Times New Roman',serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes floatIn{from{opacity:0;transform:translate(48px,30px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.fu{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) .2s both}
+.fu2{animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) .45s both}
+.kbw{animation:kb 3s cubic-bezier(.2,.7,.2,1) both}
+.btn{transition:transform .3s ease,box-shadow .3s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.day .dot{transition:background .4s ease,transform .4s ease}
+.day:hover .dot{background:#E3C99A;transform:scale(1.25)}
+.nav{display:none}
+@container (min-width:900px){.nav{display:flex}}
+.side{position:static}
+@container (min-width:1000px){.side{position:sticky;top:96px}}
+@supports (animation-timeline:view()){
+.rv{animation:floatIn linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}
+@media (min-width:1100px){.zr{zoom:.86}}
+@media (prefers-reduced-motion:reduce){.fu,.fu2,.kbw,.rv{animation:none}}
+</style>
+
+<style>body{background:#071A20;margin:0}</style>
+</head>
+<body>
+<div id="app">
+<div class="zr" dir="rtl" style="container-type: inline-size; overflow-x: clip; background: #F3ECDF; color: #1B2A30; font-family: 'Assistant', 'Segoe UI', Arial, sans-serif; font-size: 18px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(251,248,242,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(27,42,48,.14); color: #1B2A30">
+<div style="max-width: 1392px; margin: 0 auto; padding: 10px clamp(14px, 4cqi, 24px); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" aria-label="See Shore Travel – דף הבית" style="display: flex; align-items: center"><img src="img/logo.png" alt="See Shore Travel" style="height: clamp(40px, 11.5cqi, 58px); width: auto; display: block" data-k="trip.1"></a>
+<nav aria-label="ניווט ראשי" class="nav" style="flex-wrap: wrap; align-items: center; gap: 6px 30px; font-size: 17px; font-weight: 600">
+<a href="index.html" style="text-decoration: none; padding: 10px 0" data-k="trip.2">דף הבית</a>
+<a href="deals.html" style="text-decoration: none; padding: 10px 0; color: #8A6A2F" data-k="trip.3">טיולים ודילים</a>
+<a href="trip-en.html?t=baku" lang="en" style="text-decoration: none; padding: 10px 0" data-k="trip.4">EN</a>
+<a href="#itinerary" style="text-decoration: none; padding: 10px 0" data-k="trip.5">המסלול</a>
+<a href="#includes" style="text-decoration: none; padding: 10px 0" data-k="trip.6">מה כלול</a>
+</nav>
+<a class="btn" href="#register" style="flex: none; text-decoration: none; background: #1B2A30; color: #FBF8F2; font-weight: 700; font-size: clamp(15px, 4.4cqi, 17px); padding: 12px clamp(16px, 4.6cqi, 24px); border-radius: 999px; white-space: nowrap" data-k="trip.7">להרשמה למסע</a>
+</div>
+</header>
+
+<section style="position: relative; overflow: hidden; background: #FBF8F2; color: #1B2A30; min-height: 0; display: flex; align-items: flex-end">
+<div class="kbw" style="position: absolute; inset: 0"><img src="img/flame.jpg" alt="מגדלי הלהבה של באקו מוארים בלילה מעל הים הכספי" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, #FBF8F2 0%, rgba(251,248,242,.95) 38%, rgba(251,248,242,.55) 66%, rgba(251,248,242,.12) 100%)"></div>
+<div style="position: relative; width: 100%; box-sizing: border-box; max-width: 1392px; margin: 0 auto; padding: 28px clamp(16px, 4cqi, 24px) 40px; display: flex; flex-direction: column; gap: 22px">
+<nav aria-label="פירורי לחם" class="fu" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; color: #46565C"><a href="index.html" style="text-decoration: none" data-k="trip.8">בית</a><span aria-hidden="true" data-k="trip.9">/</span><a href="deals.html" style="text-decoration: none" data-k="trip.10">טיולים ודילים</a><span aria-hidden="true" data-k="trip.11">/</span><span style="color: #8A6A2F">מסע נשים לבאקו</span></nav>
+<div class="fu" style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="background: #EBDDBE; color: #1B2A30; font-weight: 700; font-size: 15px; padding: 6px 16px; border-radius: 999px">טיול נשים</span>
+<span style="border: 1px solid rgba(27,42,48,.5); font-weight: 600; font-size: 15px; padding: 5px 16px; border-radius: 999px">6 ימים</span>
+<span style="border: 1px solid rgba(27,42,48,.5); font-weight: 600; font-size: 15px; padding: 5px 16px; border-radius: 999px">קבוצה קטנה · מקומות מוגבלים</span>
+</div>
+<h1 class="serif fu" style="margin: 0; font-weight: 900; font-size: clamp(52px, 9cqi, 132px); line-height: .95; letter-spacing: -.02em">מסע נשים לבאקו</h1>
+<p class="serif fu2" style="margin: 0; font-size: clamp(24px, 3cqi, 40px); font-weight: 500; line-height: 1.2; color: #8A6A2F">חיבור, ריפוי והשראה באזרבייג׳ן</p>
+<div class="fu2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0; border-top: 1px solid rgba(27,42,48,.3); margin-top: 10px">
+<div style="padding: 18px 0 0; display: flex; flex-direction: column"><span style="font-size: 14px; letter-spacing: .06em; color: #46565C" data-k="trip.12">תאריכים</span><span style="font-size: 21px; font-weight: 700">4–9 באפריל 2027</span></div>
+<div style="padding: 18px 0 0; display: flex; flex-direction: column"><span style="font-size: 14px; letter-spacing: .06em; color: #46565C" data-k="trip.13">בהדרכת</span><span style="font-size: 21px; font-weight: 700">רחל שור</span></div>
+<div style="padding: 18px 0 0; display: flex; flex-direction: column"><span style="font-size: 14px; letter-spacing: .06em; color: #46565C" data-k="trip.14">מחיר</span><span style="font-size: 21px; font-weight: 700">2,700 דולר לאדם · כולל טיסות</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px clamp(16px, 4cqi, 24px) 16px; display: flex; flex-direction: column; gap: 22px">
+<div class="rv" style="font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #7A5C2E" data-k="trip.15">על המסע</div>
+<p class="serif rv" style="margin: 0; font-weight: 700; font-size: clamp(28px, 3.6cqi, 50px); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance">מהעיר העתיקה של באקו ועד כפר יהודי ההרים בקובה, מציורי סלע בני אלפי שנים ועד הרי געש בוציים: שישה ימים של נשים, נופים וסיפורים.</p>
+<p class="rv" style="margin: 0; max-width: 760px; font-size: 20px; color: #24424C; text-wrap: pretty">מסע נשי בהובלתה האישית של רחל שור, See Shore Travel. בירת אזרבייג׳ן מחברת בין מזרח למערב ובין עתיק למודרני, ולאורך כל הדרך מחכות לנו ארוחות כשרות מבית חב״ד, בתי מלון ברמה גבוהה וקבוצה של נשים שמחפשות חיבור, השראה והתחדשות.</p>
+</section>
+
+<section aria-label="רגעים מהמסלול" style="max-width: 1392px; margin: 0 auto; padding: 48px clamp(16px, 4cqi, 24px) 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px">
+
+<figure class="rv" style="margin: 0; position: relative; height: 260px; border-radius: 26px; overflow: hidden; color: #FFFFFF">
+<img src="img/caucasus.jpg" alt="הרי הקווקז עטופים בעננים בשאהדאג" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; background: linear-gradient(to top, rgba(7,26,32,.88), rgba(7,26,32,0)); display: flex; flex-direction: column"><span class="serif" style="font-size: 26px; font-weight: 900; line-height: 1.1">שאהדאג, הרי הקווקז</span><span style="font-size: 15px; color: #E4ECEE">יום 3</span></figcaption>
+</figure>
+
+<figure class="rv" style="margin: 0; position: relative; height: 260px; border-radius: 26px; overflow: hidden; color: #FFFFFF">
+<img src="img/jeep4x4.jpg" alt="ג׳יפ שטח באתר הנופש שאהדאג" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; background: linear-gradient(to top, rgba(7,26,32,.88), rgba(7,26,32,0)); display: flex; flex-direction: column"><span class="serif" style="font-size: 26px; font-weight: 900; line-height: 1.1">אטרקציות בשאהדאג</span><span style="font-size: 15px; color: #E4ECEE">יום 3</span></figcaption>
+</figure>
+
+<figure class="rv" style="margin: 0; position: relative; height: 260px; border-radius: 26px; overflow: hidden; color: #FFFFFF">
+<img src="img/spices.jpg" alt="חנות תה ותבלינים עם שקי שטיח צבעוניים" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; background: linear-gradient(to top, rgba(7,26,32,.88), rgba(7,26,32,0)); display: flex; flex-direction: column"><span class="serif" style="font-size: 26px; font-weight: 900; line-height: 1.1">תה, תבלינים ושטיחים</span><span style="font-size: 15px; color: #E4ECEE">שופינג בבאקו</span></figcaption>
+</figure>
+
+<figure class="rv" style="margin: 0; position: relative; height: 260px; border-radius: 26px; overflow: hidden; color: #FFFFFF">
+<img src="img/mud.jpg" alt="בוץ אפור מבעבע בהר געש בוצי" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; background: linear-gradient(to top, rgba(7,26,32,.88), rgba(7,26,32,0)); display: flex; flex-direction: column"><span class="serif" style="font-size: 26px; font-weight: 900; line-height: 1.1">הרי הגעש הבוציים</span><span style="font-size: 15px; color: #E4ECEE">יום 4</span></figcaption>
+</figure>
+
+</div>
+</section>
+
+<section id="itinerary" style="max-width: 1392px; margin: 0 auto; padding: 64px clamp(16px, 4cqi, 24px) 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="rv" style="font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #7A5C2E" data-k="trip.16">המסלול, יום אחר יום</div>
+<h2 class="serif rv" style="margin: 0; font-weight: 900; font-size: clamp(38px, 5cqi, 72px); line-height: 1; letter-spacing: -.015em">6 ימים של חיבור והשראה</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; position: relative">
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">1</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 1 · תל אביב – באקו</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">המסע מתחיל</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">טיסה מנתב״ג לבאקו, העיר שבה המזרח פוגש את המערב והעתיק פוגש את העכשווי.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>קבלת פנים והעברה למלון</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>התארגנות ומנוחה קלה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>מפגש היכרות ראשון עם הקבוצה</span></li>
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">לינה בבאקו</span>
+
+</div>
+
+</div>
+</li>
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">2</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 2 · באקו</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">בין מסורת לאדריכלות</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">יום שלם בעיר המרהיבה, מקו הרקיע האייקוני ועד הסמטאות של העיר העתיקה.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>סיור פנורמי וקו הרקיע של המגדלים האייקוניים</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>פוניקולר לתצפית עוצרת נשימה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>הטיילת המפורסמת לאורך הים הכספי</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>מוזיאון השטיחים הייחודי</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>העיר העתיקה – אתר מורשת עולמית של אונסק״ו, סמטאות ציוריות וחנויות שבקה מסורתיות</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>מוזיאון הספרים והמיניאטורות</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>מרכז היידר אלייב – יצירת המופת של זאהה חדיד</span></li>
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">צהריים בבית חב״ד</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">לינה בבאקו</span>
+
+</div>
+
+<figure style="margin: 6px 0 0; max-width: 560px; height: 240px; border-radius: 20px; overflow: hidden"><img src="img/carpetbags.jpg" alt="תיקים בדוגמת שטיח בחנות מזכרות בבאקו" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block"></figure>
+
+</div>
+</li>
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">3</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 3 · קובה</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">עיר היהודים ההרריים</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">נוסעות צפונה לאורך הים הכספי אל קובה, מרכז חשוב של יהדות ההרים ושל אריגת השטיחים, וממשיכות אל הרי הקווקז.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>הכפר היהודי קרסניה סלובודה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>בית הכנסת, הישיבה והמקווה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>תצפית על בית העלמין היהודי</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>סיפורה המיוחד של קהילת יהודי ההרים</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>מסגדים עתיקים ואנדרטת השואה האזרית</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>שאהדאג – אתר הנופש בהרי הקווקז: רכבל, נופים עוצרי נשימה ואטרקציות הרים</span></li>
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">צהריים כשרים מבית חב״ד</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">ארוחת ערב כשרה במלון</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">לינה בקובה</span>
+
+</div>
+
+<figure style="margin: 6px 0 0; max-width: 560px; height: 240px; border-radius: 20px; overflow: hidden"><img src="img/quba_museum.jpg" alt="הכניסה למוזיאון יהודי ההרים בקרסניה סלובודה" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block"></figure>
+
+</div>
+</li>
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">4</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 4 · גובוסטאן</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">ציורי סלע והרי געש בוציים</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">דרך אחד האזורים הקדומים והמסתוריים באזרבייג׳ן, בחזרה לבאקו.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>שמורת גובוסטאן ומוזיאון הפטרוגליפים האינטראקטיבי</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>ציורי סלע בני אלפי שנים</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>רכבי 4X4 לעמק הרי הגעש הבוציים – יותר ממחציתם בעולם נמצאים באזרבייג׳ן</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>זמן חופשי למנוחה במלון</span></li>
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">צהריים בבית חב״ד</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">לינה בבאקו</span>
+
+</div>
+
+<figure style="margin: 6px 0 0; max-width: 560px; height: 240px; border-radius: 20px; overflow: hidden"><img src="img/gobustan.jpg" alt="ציורי סלע קדומים בשמורת גובוסטאן" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></figure>
+
+</div>
+</li>
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">5</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 5 · באקו</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">יום של חופש ופינוק</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">יום רגוע להשלמת החוויה, ובערב חגיגה משותפת.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>רחוב ניזאמי</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>קניון גאנג׳ליק – מהגדולים בבאקו</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>שופינג, בתי קפה ופינוקים</span></li>
+
+<li style="display: flex; gap: 12px; align-items: baseline"><span class="dot" aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)"></span><span>ערב: ארוחה כשרה חגיגית עם מופע פולקלור אותנטי</span></li>
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">צהריים בבית חב״ד</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">ארוחת ערב חגיגית</span>
+
+<span style="background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600">לינה בבאקו</span>
+
+</div>
+
+<figure style="margin: 6px 0 0; max-width: 560px; height: 240px; border-radius: 20px; overflow: hidden"><img src="img/nizami.jpg" alt="מדרחוב מרוצף בדוגמה במרכז באקו" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></figure>
+
+</div>
+</li>
+
+<li class="day rv" style="display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 64px">
+<div class="serif" style="width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900" dir="ltr">6</div>
+<div aria-hidden="true" style="flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px"></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E">יום 6 · באקו – תל אביב</div>
+<h3 class="serif" style="margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1">חוזרות הביתה</h3>
+<p style="margin: 0; color: #24424C; text-wrap: pretty">העברה לשדה התעופה וטיסה לישראל, עם חוויות חדשות, חיבורים נשיים משמעותיים, השראה ורגעים של שלווה, עוצמה והתחדשות.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px">
+
+</div>
+
+</div>
+</li>
+
+</ol>
+</div>
+
+<aside class="side" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div id="includes" style="background: #FFFFFF; color: #1B2A30; border: 1px solid rgba(27,42,48,.12); box-shadow: 0 10px 30px rgba(27,42,48,.06); border-radius: 28px; padding: 32px 30px; display: flex; flex-direction: column; gap: 18px">
+<h2 class="serif" style="margin: 0; font-weight: 900; font-size: 32px; line-height: 1.1" data-k="trip.17">החבילה כוללת</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>טיסות בינלאומיות</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>בתי מלון ברמה גבוהה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>2 ארוחות ערב כשרות</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>ארוחות צהריים כשרות מבית חב״ד, לפי התוכנית</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>ליווי והדרכה מקצועיים</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>כניסות לאתרים לפי התוכנית</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>הסעות ותחבורה מלאה</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>מופע פולקלור</span></li>
+
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span>סיור 4X4 להרי הגעש הבוציים</span></li>
+
+</ul>
+<div style="border-top: 1px solid rgba(27,42,48,.15); padding-top: 14px; font-size: 15.5px; color: #46565C">[לא כלול: ביטוח נסיעות, טיפים, הוצאות אישיות…]</div>
+</div>
+<div style="background: #E3C99A; border-radius: 28px; padding: 28px 30px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-weight: 700" data-k="trip.18">מחיר לנוסעת</span><span class="serif" style="font-size: 30px; font-weight: 900">2,700 דולר לאדם · כולל טיסות</span></div>
+<div style="font-size: 15.5px; color: #33454A">דמי רישום 500 ₪ לשריון מקום · יתרת התשלום עד 15 בפברואר 2027</div>
+<a class="btn" href="#register" style="text-align: center; text-decoration: none; background: #1B2A30; color: #F2EEE6; font-weight: 700; font-size: 18px; padding: 16px 24px; border-radius: 999px" data-k="trip.19">שמרו לי מקום במסע</a>
+</div>
+</aside>
+</section>
+
+<section id="register" style="background: #FBF8F2; color: #1B2A30; border-radius: 48px 48px 0 0; padding: 72px 0 80px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4cqi, 24px); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="rv" style="font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #8A6A2F" data-k="trip.20">הרשמה</div>
+<h2 class="serif rv" style="margin: 0; font-weight: 900; font-size: clamp(40px, 5.2cqi, 76px); line-height: 1; letter-spacing: -.02em; text-wrap: balance" data-k="trip.21">מצטרפות למסע?</h2>
+<p class="rv" style="margin: 0; max-width: 460px; font-size: 20px; color: #46565C" data-k="trip.22">השאירו פרטים ורחל תחזור אליכן לשיחה אישית: נעבור על התוכנית, נענה על כל שאלה ונשריין לכן מקום.</p>
+<div style="display: flex; align-items: center; gap: 16px; padding-top: 10px; border-top: 1px solid rgba(27,42,48,.22)">
+<img src="img/rachel.jpg" alt="רחל שור" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #B08A4E" data-k="trip.23">
+<div style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 19px" data-k="trip.24">רחל שור · See Shore Travel</span><a href="https://wa.me/972544877112" style="color: #8A6A2F; font-weight: 700; text-underline-offset: 5px" dir="ltr" data-k="trip.25">054-487-7112</a></div>
+</div>
+</div>
+
+<div style="flex: 1 1 460px; min-width: 0">
+<div data-if="notSent">
+<form class="rv" style="box-sizing: border-box; background: #FFFFFF; color: #1B2A30; border-radius: 32px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="serif" style="margin: 0; font-weight: 900; font-size: 32px; line-height: 1.15">טופס הרשמה · מסע נשים לבאקו</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600">שם מלא<input type="text" name="name" autocomplete="name" style="height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600">טלפון<input type="tel" name="phone" autocomplete="tel" dir="ltr" style="height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; text-align: right"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600">אימייל<input type="email" name="email" autocomplete="email" dir="ltr" style="height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; text-align: right"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600">כמה נרשמות?<select name="count" style="height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 12px; font-size: 17px; background: #FFFFFF; color: #1B2A30"><option>אני לבד</option><option>2 נוסעות</option><option>3 נוסעות</option><option>4 ומעלה</option></select></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600">משהו שחשוב לנו לדעת?<textarea name="notes" rows="3" placeholder="שותפה לחדר, העדפות תזונה, שאלות…" style="box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 12px 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; resize: vertical"></textarea></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; color: #24424C"><input type="checkbox" name="consent" style="width: 20px; height: 20px; margin: 3px 0 0; accent-color: #1B2A30"><span>קראתי ואני מאשרת את <a href="#register">מדיניות הפרטיות</a> ואת <a href="#register">תנאי ההרשמה והביטול</a>.</span></label>
+<button class="btn" type="button" style="height: 60px; border: 0; border-radius: 999px; background: #1B2A30; color: #FBF8F2; font-size: 19px; font-weight: 700" data-on="send">שליחת הרשמה</button>
+<p style="margin: 0; font-size: 14.5px; color: #46565C; text-align: center">ההרשמה אינה מחייבת תשלום. רחל תחזור אליכן לאישור ופרטי תשלום.</p>
+</form>
+</div>
+<div data-if="sent" hidden="">
+<div role="status" style="box-sizing: border-box; background: #FFFFFF; color: #1B2A30; border-radius: 32px; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+<div style="width: 76px; height: 76px; border-radius: 50%; background: #EBDDBE; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1B2A30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></div>
+<h3 class="serif" style="margin: 0; font-weight: 900; font-size: 34px">ההרשמה התקבלה!</h3>
+<p style="margin: 0; max-width: 380px; color: #24424C">רחל תחזור אלייך בהקדם. בינתיים אפשר לכתוב לה ישירות בוואטסאפ.</p>
+<a class="btn" href="https://wa.me/972544877112" style="text-decoration: none; background: #1B2A30; color: #FBF8F2; font-weight: 700; padding: 14px 26px; border-radius: 999px">לוואטסאפ של רחל</a>
+<button type="button" style="border: 0; background: none; color: #24424C; text-decoration: underline; font-size: 15px; padding: 10px" data-on="reset">חזרה לטופס</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #FBF8F2; color: #46565C; border-top: 1px solid rgba(27,42,48,.14)">
+<div style="max-width: 1392px; margin: 0 auto; padding: 28px clamp(16px, 4cqi, 24px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 15px">
+<span data-k="trip.26">© See Shore Travel · רחל שור</span>
+<a href="deals.html" style="color: #8A6A2F; font-weight: 700" data-k="trip.27">לכל הטיולים והדילים</a>
+</div>
+</footer>
+
+</div>
+</div>
+<script>window.SS={"api":"https://script.google.com/macros/s/AKfycbyoRRvf5ApIvDVO0cEi-fU6xbP-ZFtA37DJSAEzJUP5RFUtmdCzbVj6BW-3sNB0W9c5fQ/exec","lang":"he","kind":"trip","slug":"baku","seed":true};window.SS_TPL="\n<div class=\"zr\" dir=\"rtl\" style=\"container-type: inline-size; overflow-x: clip; background: #F3ECDF; color: #1B2A30; font-family: 'Assistant', 'Segoe UI', Arial, sans-serif; font-size: 18px; line-height: 1.6\">\n\n<header style=\"position: sticky; top: 0; z-index: 50; background: rgba(251,248,242,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(27,42,48,.14); color: #1B2A30\">\n<div style=\"max-width: 1392px; margin: 0 auto; padding: 10px clamp(14px, 4cqi, 24px); display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px\">\n<a href=\"index.html\" aria-label=\"See Shore Travel – דף הבית\" style=\"display: flex; align-items: center\"><img src=\"img/logo.png\" alt=\"See Shore Travel\" style=\"height: clamp(40px, 11.5cqi, 58px); width: auto; display: block\" data-k=\"trip.1\"><\/a>\n<nav aria-label=\"ניווט ראשי\" class=\"nav\" style=\"flex-wrap: wrap; align-items: center; gap: 6px 30px; font-size: 17px; font-weight: 600\">\n<a href=\"index.html\" style=\"text-decoration: none; padding: 10px 0\" data-k=\"trip.2\">דף הבית<\/a>\n<a href=\"deals.html\" style=\"text-decoration: none; padding: 10px 0; color: #8A6A2F\" data-k=\"trip.3\">טיולים ודילים<\/a>\n<a href=\"trip-en.html?t=baku\" lang=\"en\" style=\"text-decoration: none; padding: 10px 0\" data-k=\"trip.4\">EN<\/a>\n<a href=\"#itinerary\" style=\"text-decoration: none; padding: 10px 0\" data-k=\"trip.5\">המסלול<\/a>\n<a href=\"#includes\" style=\"text-decoration: none; padding: 10px 0\" data-k=\"trip.6\">מה כלול<\/a>\n<\/nav>\n<a class=\"btn\" href=\"#register\" style=\"flex: none; text-decoration: none; background: #1B2A30; color: #FBF8F2; font-weight: 700; font-size: clamp(15px, 4.4cqi, 17px); padding: 12px clamp(16px, 4.6cqi, 24px); border-radius: 999px; white-space: nowrap\" data-k=\"trip.7\">להרשמה למסע<\/a>\n<\/div>\n<\/header>\n\n<section style=\"position: relative; overflow: hidden; background: #FBF8F2; color: #1B2A30; min-height: 0; display: flex; align-items: flex-end\">\n<div class=\"kbw\" style=\"position: absolute; inset: 0\"><img src=\"{{trip.hero}}\" alt=\"מגדלי הלהבה של באקו מוארים בלילה מעל הים הכספי\" style=\"width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block\"><\/div>\n<div style=\"position: absolute; inset: 0; background: linear-gradient(to top, #FBF8F2 0%, rgba(251,248,242,.95) 38%, rgba(251,248,242,.55) 66%, rgba(251,248,242,.12) 100%)\"><\/div>\n<div style=\"position: relative; width: 100%; box-sizing: border-box; max-width: 1392px; margin: 0 auto; padding: 28px clamp(16px, 4cqi, 24px) 40px; display: flex; flex-direction: column; gap: 22px\">\n<nav aria-label=\"פירורי לחם\" class=\"fu\" style=\"display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px; color: #46565C\"><a href=\"index.html\" style=\"text-decoration: none\" data-k=\"trip.8\">בית<\/a><span aria-hidden=\"true\" data-k=\"trip.9\">/<\/span><a href=\"deals.html\" style=\"text-decoration: none\" data-k=\"trip.10\">טיולים ודילים<\/a><span aria-hidden=\"true\" data-k=\"trip.11\">/<\/span><span style=\"color: #8A6A2F\">{{trip.title}}<\/span><\/nav>\n<div class=\"fu\" style=\"display: flex; flex-wrap: wrap; gap: 10px\">\n<span style=\"background: #EBDDBE; color: #1B2A30; font-weight: 700; font-size: 15px; padding: 6px 16px; border-radius: 999px\">{{trip.type}}<\/span>\n<span style=\"border: 1px solid rgba(27,42,48,.5); font-weight: 600; font-size: 15px; padding: 5px 16px; border-radius: 999px\">{{trip.duration}}<\/span>\n<span style=\"border: 1px solid rgba(27,42,48,.5); font-weight: 600; font-size: 15px; padding: 5px 16px; border-radius: 999px\">{{trip.status}}<\/span>\n<\/div>\n<h1 class=\"serif fu\" style=\"margin: 0; font-weight: 900; font-size: clamp(52px, 9cqi, 132px); line-height: .95; letter-spacing: -.02em\">{{trip.title}}<\/h1>\n<p class=\"serif fu2\" style=\"margin: 0; font-size: clamp(24px, 3cqi, 40px); font-weight: 500; line-height: 1.2; color: #8A6A2F\">{{trip.subtitle}}<\/p>\n<div class=\"fu2\" style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0; border-top: 1px solid rgba(27,42,48,.3); margin-top: 10px\">\n<div style=\"padding: 18px 0 0; display: flex; flex-direction: column\"><span style=\"font-size: 14px; letter-spacing: .06em; color: #46565C\" data-k=\"trip.12\">תאריכים<\/span><span style=\"font-size: 21px; font-weight: 700\">{{trip.dates}}<\/span><\/div>\n<div style=\"padding: 18px 0 0; display: flex; flex-direction: column\"><span style=\"font-size: 14px; letter-spacing: .06em; color: #46565C\" data-k=\"trip.13\">בהדרכת<\/span><span style=\"font-size: 21px; font-weight: 700\">{{trip.guides}}<\/span><\/div>\n<div style=\"padding: 18px 0 0; display: flex; flex-direction: column\"><span style=\"font-size: 14px; letter-spacing: .06em; color: #46565C\" data-k=\"trip.14\">מחיר<\/span><span style=\"font-size: 21px; font-weight: 700\">{{trip.price}}<\/span><\/div>\n<\/div>\n<\/div>\n<\/section>\n\n<section style=\"max-width: 1200px; margin: 0 auto; padding: 64px clamp(16px, 4cqi, 24px) 16px; display: flex; flex-direction: column; gap: 22px\">\n<div class=\"rv\" style=\"font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #7A5C2E\" data-k=\"trip.15\">על המסע<\/div>\n<p class=\"serif rv\" style=\"margin: 0; font-weight: 700; font-size: clamp(28px, 3.6cqi, 50px); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance\">{{trip.lead}}<\/p>\n<p class=\"rv\" style=\"margin: 0; max-width: 760px; font-size: 20px; color: #24424C; text-wrap: pretty\">{{trip.intro}}<\/p>\n<\/section>\n\n<section aria-label=\"רגעים מהמסלול\" style=\"max-width: 1392px; margin: 0 auto; padding: 48px clamp(16px, 4cqi, 24px) 24px\">\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px\">\n<sc-for list=\"{{trip.gallery}}\" as=\"g\" hint-placeholder-count=\"3\">\n<figure class=\"rv\" style=\"margin: 0; position: relative; height: 260px; border-radius: 26px; overflow: hidden; color: #FFFFFF\">\n<img src=\"{{g.src}}\" alt=\"{{g.alt}}\" style=\"width: 100%; height: 100%; object-fit: cover; display: block\">\n<figcaption style=\"position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; background: linear-gradient(to top, rgba(7,26,32,.88), rgba(7,26,32,0)); display: flex; flex-direction: column\"><span class=\"serif\" style=\"font-size: 26px; font-weight: 900; line-height: 1.1\">{{g.title}}<\/span><span style=\"font-size: 15px; color: #E4ECEE\">{{g.day}}<\/span><\/figcaption>\n<\/figure>\n<\/sc-for>\n<\/div>\n<\/section>\n\n<section id=\"itinerary\" style=\"max-width: 1392px; margin: 0 auto; padding: 64px clamp(16px, 4cqi, 24px) 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start\">\n<div style=\"flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 36px\">\n<div style=\"display: flex; flex-direction: column; gap: 8px\">\n<div class=\"rv\" style=\"font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #7A5C2E\" data-k=\"trip.16\">המסלול, יום אחר יום<\/div>\n<h2 class=\"serif rv\" style=\"margin: 0; font-weight: 900; font-size: clamp(38px, 5cqi, 72px); line-height: 1; letter-spacing: -.015em\">{{trip.daysCount}} ימים של חיבור והשראה<\/h2>\n<\/div>\n<ol style=\"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; position: relative\">\n<sc-for list=\"{{trip.days}}\" as=\"d\" hint-placeholder-count=\"6\">\n<li class=\"day rv\" style=\"display: flex; gap: clamp(16px, 3cqi, 32px); padding: 0 0 24px; position: relative\">\n<div style=\"flex: none; display: flex; flex-direction: column; align-items: center; width: 64px\">\n<div class=\"serif\" style=\"width: 64px; height: 64px; border-radius: 50%; background: #1B2A30; color: #EBDDBE; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900\" dir=\"ltr\">{{d.n}}<\/div>\n<div aria-hidden=\"true\" style=\"flex: 1; width: 1.5px; background: #C9BFAE; margin-top: 10px\"><\/div>\n<\/div>\n<div style=\"flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 6px\">\n<div style=\"font-size: 15px; font-weight: 700; letter-spacing: .06em; color: #7A5C2E\">יום {{d.n}} · {{d.place}}<\/div>\n<h3 class=\"serif\" style=\"margin: 0; font-size: clamp(26px, 2.8cqi, 36px); font-weight: 900; line-height: 1.1\">{{d.title}}<\/h3>\n<p style=\"margin: 0; color: #24424C; text-wrap: pretty\">{{d.text}}<\/p>\n<ul style=\"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px\">\n<sc-for list=\"{{d.items}}\" as=\"it\" hint-placeholder-count=\"3\">\n<li style=\"display: flex; gap: 12px; align-items: baseline\"><span class=\"dot\" aria-hidden=\"true\" style=\"flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0F2F3A; transform: translateY(-3px)\"><\/span><span>{{it}}<\/span><\/li>\n<\/sc-for>\n<\/ul>\n<div style=\"display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px\">\n<sc-for list=\"{{d.tags}}\" as=\"t\" hint-placeholder-count=\"2\">\n<span style=\"background: #E6DFD2; border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600\">{{t}}<\/span>\n<\/sc-for>\n<\/div>\n<sc-if value=\"{{d.img}}\" hint-placeholder-val=\"{{ false }}\">\n<figure style=\"margin: 6px 0 0; max-width: 560px; height: 240px; border-radius: 20px; overflow: hidden\"><img src=\"{{d.img}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 100%; object-fit: cover; object-position: {{d.pos}}; display: block\"><\/figure>\n<\/sc-if>\n<\/div>\n<\/li>\n<\/sc-for>\n<\/ol>\n<\/div>\n\n<aside class=\"side\" style=\"flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px\">\n<div id=\"includes\" style=\"background: #FFFFFF; color: #1B2A30; border: 1px solid rgba(27,42,48,.12); box-shadow: 0 10px 30px rgba(27,42,48,.06); border-radius: 28px; padding: 32px 30px; display: flex; flex-direction: column; gap: 18px\">\n<h2 class=\"serif\" style=\"margin: 0; font-weight: 900; font-size: 32px; line-height: 1.1\" data-k=\"trip.17\">החבילה כוללת<\/h2>\n<ul style=\"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px\">\n<sc-for list=\"{{trip.includes}}\" as=\"inc\" hint-placeholder-count=\"6\">\n<li style=\"display: flex; gap: 12px; align-items: flex-start\"><svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#8A6A2F\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex: none; margin-top: 3px\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"><\/path><\/svg><span>{{inc}}<\/span><\/li>\n<\/sc-for>\n<\/ul>\n<div style=\"border-top: 1px solid rgba(27,42,48,.15); padding-top: 14px; font-size: 15.5px; color: #46565C\">{{trip.excludes}}<\/div>\n<\/div>\n<div style=\"background: #E3C99A; border-radius: 28px; padding: 28px 30px; display: flex; flex-direction: column; gap: 12px\">\n<div style=\"display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap\"><span style=\"font-weight: 700\" data-k=\"trip.18\">מחיר לנוסעת<\/span><span class=\"serif\" style=\"font-size: 30px; font-weight: 900\">{{trip.price}}<\/span><\/div>\n<div style=\"font-size: 15.5px; color: #33454A\">{{trip.deadline}}<\/div><sc-if value=\"{{trip.payUrl}}\" hint-placeholder-val=\"{{ false }}\"><div style=\"font-size: 15.5px; color: #1B2A30; font-weight: 700\">דמי רישום לשריון מקום: {{trip.payAmount}}<\/div><div style=\"font-size: 15.5px; color: #1B2A30\">יתרת התשלום עד {{trip.balanceDue}}<\/div><\/sc-if>\n<a class=\"btn\" href=\"#register\" style=\"text-align: center; text-decoration: none; background: #1B2A30; color: #F2EEE6; font-weight: 700; font-size: 18px; padding: 16px 24px; border-radius: 999px\" data-k=\"trip.19\">שמרו לי מקום במסע<\/a>\n<\/div>\n<\/aside>\n<\/section>\n\n<section id=\"register\" style=\"background: #FBF8F2; color: #1B2A30; border-radius: 48px 48px 0 0; padding: 72px 0 80px\">\n<div style=\"max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4cqi, 24px); display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start\">\n<div style=\"flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px\">\n<div class=\"rv\" style=\"font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #8A6A2F\" data-k=\"trip.20\">הרשמה<\/div>\n<h2 class=\"serif rv\" style=\"margin: 0; font-weight: 900; font-size: clamp(40px, 5.2cqi, 76px); line-height: 1; letter-spacing: -.02em; text-wrap: balance\" data-k=\"trip.21\">מצטרפות למסע?<\/h2>\n<p class=\"rv\" style=\"margin: 0; max-width: 460px; font-size: 20px; color: #46565C\" data-k=\"trip.22\">השאירו פרטים ורחל תחזור אליכן לשיחה אישית: נעבור על התוכנית, נענה על כל שאלה ונשריין לכן מקום.<\/p>\n<div style=\"display: flex; align-items: center; gap: 16px; padding-top: 10px; border-top: 1px solid rgba(27,42,48,.22)\">\n<img src=\"img/rachel.jpg\" alt=\"רחל שור\" style=\"width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #B08A4E\" data-k=\"trip.23\">\n<div style=\"display: flex; flex-direction: column\"><span style=\"font-weight: 700; font-size: 19px\" data-k=\"trip.24\">רחל שור · See Shore Travel<\/span><a href=\"https://wa.me/972544877112\" style=\"color: #8A6A2F; font-weight: 700; text-underline-offset: 5px\" dir=\"ltr\" data-k=\"trip.25\">054-487-7112<\/a><\/div>\n<\/div>\n<\/div>\n\n<div style=\"flex: 1 1 460px; min-width: 0\">\n<sc-if value=\"{{notSent}}\" hint-placeholder-val=\"{{ true }}\">\n<form class=\"rv\" style=\"box-sizing: border-box; background: #FFFFFF; color: #1B2A30; border-radius: 32px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px\">\n<h3 class=\"serif\" style=\"margin: 0; font-weight: 900; font-size: 32px; line-height: 1.15\">טופס הרשמה · {{trip.title}}<\/h3>\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 16px\">\n<label style=\"display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600\">שם מלא<input type=\"text\" name=\"name\" autocomplete=\"name\" style=\"height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30\"><\/label>\n<label style=\"display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600\">טלפון<input type=\"tel\" name=\"phone\" autocomplete=\"tel\" dir=\"ltr\" style=\"height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; text-align: right\"><\/label>\n<label style=\"display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600\">אימייל<input type=\"email\" name=\"email\" autocomplete=\"email\" dir=\"ltr\" style=\"height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; text-align: right\"><\/label>\n<label style=\"display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600\">כמה נרשמות?<select name=\"count\" style=\"height: 54px; box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 0 12px; font-size: 17px; background: #FFFFFF; color: #1B2A30\"><option>אני לבד<\/option><option>2 נוסעות<\/option><option>3 נוסעות<\/option><option>4 ומעלה<\/option><\/select><\/label>\n<\/div>\n<label style=\"display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600\">משהו שחשוב לנו לדעת?<textarea name=\"notes\" rows=\"3\" placeholder=\"שותפה לחדר, העדפות תזונה, שאלות…\" style=\"box-sizing: border-box; border: 1px solid #7F8F93; border-radius: 14px; padding: 12px 14px; font-size: 17px; background: #FFFFFF; color: #1B2A30; resize: vertical\"><\/textarea><\/label>\n<label style=\"display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; color: #24424C\"><input type=\"checkbox\" name=\"consent\" style=\"width: 20px; height: 20px; margin: 3px 0 0; accent-color: #1B2A30\"><span>קראתי ואני מאשרת את <a href=\"#register\">מדיניות הפרטיות<\/a> ואת <a href=\"#register\">תנאי ההרשמה והביטול<\/a>.<\/span><\/label>\n<button class=\"btn\" type=\"button\" onclick=\"{{send}}\" style=\"height: 60px; border: 0; border-radius: 999px; background: #1B2A30; color: #FBF8F2; font-size: 19px; font-weight: 700\">שליחת הרשמה<\/button>\n<sc-if value=\"{{trip.noPay}}\" hint-placeholder-val=\"{{ false }}\"><p style=\"margin: 0; font-size: 14.5px; color: #46565C; text-align: center\">ההרשמה אינה מחייבת תשלום. רחל תחזור אליכן לאישור ופרטי תשלום.<\/p><\/sc-if><sc-if value=\"{{trip.payUrl}}\" hint-placeholder-val=\"{{ false }}\"><p style=\"margin: 0; font-size: 15.5px; color: #1B2A30; text-align: center; font-weight: 600\">ההרשמה תקפה רק לאחר תשלום דמי רישום בסך {{trip.payAmount}} – הקישור לתשלום יופיע מיד אחרי שליחת הטופס.<\/p><\/sc-if>\n<\/form>\n<\/sc-if>\n<sc-if value=\"{{sent}}\" hint-placeholder-val=\"{{ false }}\">\n<div role=\"status\" style=\"box-sizing: border-box; background: #FFFFFF; color: #1B2A30; border-radius: 32px; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px\">\n<div style=\"width: 76px; height: 76px; border-radius: 50%; background: #EBDDBE; display: flex; align-items: center; justify-content: center\"><svg aria-hidden=\"true\" width=\"36\" height=\"36\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1B2A30\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"><\/path><\/svg><\/div>\n<sc-if value=\"{{trip.noPay}}\" hint-placeholder-val=\"{{ false }}\"><h3 class=\"serif\" style=\"margin: 0; font-weight: 900; font-size: 34px\">ההרשמה התקבלה!<\/h3><\/sc-if><sc-if value=\"{{trip.payUrl}}\" hint-placeholder-val=\"{{ false }}\"><h3 class=\"serif\" style=\"margin: 0; font-weight: 900; font-size: 32px\">הפרטים התקבלו – נשאר שלב אחרון: תשלום<\/h3><\/sc-if>\n<sc-if value=\"{{trip.noPay}}\" hint-placeholder-val=\"{{ false }}\"><p style=\"margin: 0; max-width: 380px; color: #24424C\">רחל תחזור אלייך בהקדם. בינתיים אפשר לכתוב לה ישירות בוואטסאפ.<\/p><\/sc-if><sc-if value=\"{{trip.payUrl}}\" hint-placeholder-val=\"{{ false }}\"><p style=\"margin: 0; max-width: 400px; color: #24424C\">כדי לשריין את המקום שלך יש לשלם עכשיו דמי רישום בסך {{trip.payAmount}}. ללא התשלום ההרשמה אינה תקפה.<\/p><a class=\"btn\" href=\"{{trip.payUrl}}\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration: none; background: #1B2A30; color: #FBF8F2; font-weight: 700; font-size: 18px; padding: 16px 30px; border-radius: 999px\">לתשלום דמי רישום · {{trip.payAmount}}<\/a><p style=\"margin: 0; max-width: 400px; font-size: 15px; color: #46565C\">את יתרת התשלום על הטיול יש להשלים עד {{trip.balanceDue}}.<\/p><\/sc-if>\n<a class=\"btn\" href=\"https://wa.me/972544877112\" style=\"text-decoration: none; background: #1B2A30; color: #FBF8F2; font-weight: 700; padding: 14px 26px; border-radius: 999px\">לוואטסאפ של רחל<\/a>\n<button type=\"button\" onclick=\"{{reset}}\" style=\"border: 0; background: none; color: #24424C; text-decoration: underline; font-size: 15px; padding: 10px\">חזרה לטופס<\/button>\n<\/div>\n<\/sc-if>\n<\/div>\n<\/div>\n<\/section>\n\n<footer style=\"background: #FBF8F2; color: #46565C; border-top: 1px solid rgba(27,42,48,.14)\">\n<div style=\"max-width: 1392px; margin: 0 auto; padding: 28px clamp(16px, 4cqi, 24px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 15px\">\n<span data-k=\"trip.26\">© See Shore Travel · רחל שור<\/span>\n<a href=\"deals.html\" style=\"color: #8A6A2F; font-weight: 700\" data-k=\"trip.27\">לכל הטיולים והדילים<\/a>\n<\/div>\n<\/footer>\n\n<\/div>\n";window.SS_CODE="\nclass Component extends DCLogic {\nrenderVals() {\nvar sent = !!(this.state && this.state.sent);\nvar self = this;\nvar trip = {\npayUrl: '', payAmount: '', balanceDue: '',\ntitle: 'מסע נשים לבאקו',\nsubtitle: 'חיבור, ריפוי והשראה באזרבייג׳ן',\ntype: 'טיול נשים',\nduration: '6 ימים',\nstatus: 'קבוצה קטנה · מקומות מוגבלים',\ndates: '4–9 באפריל 2027',\nguides: 'רחל שור',\nprice: '2,700 דולר לאדם · כולל טיסות',\ndeadline: 'דמי רישום 500 ₪ לשריון מקום · יתרת התשלום עד 15 בפברואר 2027',\nhero: 'img/flame.jpg',\ndaysCount: 6,\nlead: 'מהעיר העתיקה של באקו ועד כפר יהודי ההרים בקובה, מציורי סלע בני אלפי שנים ועד הרי געש בוציים: שישה ימים של נשים, נופים וסיפורים.',\nintro: 'מסע נשי בהובלתה האישית של רחל שור, See Shore Travel. בירת אזרבייג׳ן מחברת בין מזרח למערב ובין עתיק למודרני, ולאורך כל הדרך מחכות לנו ארוחות כשרות מבית חב״ד, בתי מלון ברמה גבוהה וקבוצה של נשים שמחפשות חיבור, השראה והתחדשות.',\ngallery: [\n{ src: 'img/caucasus.jpg', alt: 'הרי הקווקז עטופים בעננים בשאהדאג', title: 'שאהדאג, הרי הקווקז', day: 'יום 3' },\n{ src: 'img/jeep4x4.jpg', alt: 'ג׳יפ שטח באתר הנופש שאהדאג', title: 'אטרקציות בשאהדאג', day: 'יום 3' },\n{ src: 'img/spices.jpg', alt: 'חנות תה ותבלינים עם שקי שטיח צבעוניים', title: 'תה, תבלינים ושטיחים', day: 'שופינג בבאקו' },\n{ src: 'img/mud.jpg', alt: 'בוץ אפור מבעבע בהר געש בוצי', title: 'הרי הגעש הבוציים', day: 'יום 4' }\n],\ndays: [\n{ n: 1, img: '', alt: '', pos: '50% 50%', place: 'תל אביב – באקו', title: 'המסע מתחיל', text: 'טיסה מנתב״ג לבאקו, העיר שבה המזרח פוגש את המערב והעתיק פוגש את העכשווי.', items: ['קבלת פנים והעברה למלון', 'התארגנות ומנוחה קלה', 'מפגש היכרות ראשון עם הקבוצה'], tags: ['לינה בבאקו'] },\n{ n: 2, img: 'img/carpetbags.jpg', alt: 'תיקים בדוגמת שטיח בחנות מזכרות בבאקו', pos: '50% 60%', place: 'באקו', title: 'בין מסורת לאדריכלות', text: 'יום שלם בעיר המרהיבה, מקו הרקיע האייקוני ועד הסמטאות של העיר העתיקה.', items: ['סיור פנורמי וקו הרקיע של המגדלים האייקוניים', 'פוניקולר לתצפית עוצרת נשימה', 'הטיילת המפורסמת לאורך הים הכספי', 'מוזיאון השטיחים הייחודי', 'העיר העתיקה – אתר מורשת עולמית של אונסק״ו, סמטאות ציוריות וחנויות שבקה מסורתיות', 'מוזיאון הספרים והמיניאטורות', 'מרכז היידר אלייב – יצירת המופת של זאהה חדיד'], tags: ['צהריים בבית חב״ד', 'לינה בבאקו'] },\n{ n: 3, img: 'img/quba_museum.jpg', alt: 'הכניסה למוזיאון יהודי ההרים בקרסניה סלובודה', pos: '50% 45%', place: 'קובה', title: 'עיר היהודים ההרריים', text: 'נוסעות צפונה לאורך הים הכספי אל קובה, מרכז חשוב של יהדות ההרים ושל אריגת השטיחים, וממשיכות אל הרי הקווקז.', items: ['הכפר היהודי קרסניה סלובודה', 'בית הכנסת, הישיבה והמקווה', 'תצפית על בית העלמין היהודי', 'סיפורה המיוחד של קהילת יהודי ההרים', 'מסגדים עתיקים ואנדרטת השואה האזרית', 'שאהדאג – אתר הנופש בהרי הקווקז: רכבל, נופים עוצרי נשימה ואטרקציות הרים'], tags: ['צהריים כשרים מבית חב״ד', 'ארוחת ערב כשרה במלון', 'לינה בקובה'] },\n{ n: 4, img: 'img/gobustan.jpg', alt: 'ציורי סלע קדומים בשמורת גובוסטאן', pos: '50% 50%', place: 'גובוסטאן', title: 'ציורי סלע והרי געש בוציים', text: 'דרך אחד האזורים הקדומים והמסתוריים באזרבייג׳ן, בחזרה לבאקו.', items: ['שמורת גובוסטאן ומוזיאון הפטרוגליפים האינטראקטיבי', 'ציורי סלע בני אלפי שנים', 'רכבי 4X4 לעמק הרי הגעש הבוציים – יותר ממחציתם בעולם נמצאים באזרבייג׳ן', 'זמן חופשי למנוחה במלון'], tags: ['צהריים בבית חב״ד', 'לינה בבאקו'] },\n{ n: 5, img: 'img/nizami.jpg', alt: 'מדרחוב מרוצף בדוגמה במרכז באקו', pos: '50% 55%', place: 'באקו', title: 'יום של חופש ופינוק', text: 'יום רגוע להשלמת החוויה, ובערב חגיגה משותפת.', items: ['רחוב ניזאמי', 'קניון גאנג׳ליק – מהגדולים בבאקו', 'שופינג, בתי קפה ופינוקים', 'ערב: ארוחה כשרה חגיגית עם מופע פולקלור אותנטי'], tags: ['צהריים בבית חב״ד', 'ארוחת ערב חגיגית', 'לינה בבאקו'] },\n{ n: 6, img: '', alt: '', pos: '50% 50%', place: 'באקו – תל אביב', title: 'חוזרות הביתה', text: 'העברה לשדה התעופה וטיסה לישראל, עם חוויות חדשות, חיבורים נשיים משמעותיים, השראה ורגעים של שלווה, עוצמה והתחדשות.', items: [], tags: [] }\n],\nincludes: ['טיסות בינלאומיות', 'בתי מלון ברמה גבוהה', '2 ארוחות ערב כשרות', 'ארוחות צהריים כשרות מבית חב״ד, לפי התוכנית', 'ליווי והדרכה מקצועיים', 'כניסות לאתרים לפי התוכנית', 'הסעות ותחבורה מלאה', 'מופע פולקלור', 'סיור 4X4 להרי הגעש הבוציים'],\nexcludes: '[לא כלול: ביטוח נסיעות, טיפים, הוצאות אישיות…]'\n};\nif (this.props && this.props.trip) trip = Object.assign({}, trip, this.props.trip);\ntrip.noPay = !trip.payUrl;\nreturn {\ntrip: trip,\nsent: sent,\nnotSent: !sent,\nsend: function () { self.setState({ sent: true }); },\nreset: function () { self.setState({ sent: false }); }\n};\n}\n}\n";</script>
+<script src="dc.js"></script>
+</body>
+</html>
