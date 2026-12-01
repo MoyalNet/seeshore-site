@@ -145,16 +145,19 @@
     if (phone.replace(/\D/g, '').length < 9) bad.push(E.phone);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad.push(E.email);
     if (isTrip && E.consent && !E.consent.checked) bad.push(E.consent);
+    if (isTrip && E.payer && !E.payer.value.trim()) bad.push(E.payer);
+    if (isTrip && E.paid && !E.paid.checked) bad.push(E.paid);
     if (bad.length) {
       bad.forEach(function (i) { i.style.boxShadow = '0 0 0 3px rgba(179,38,30,.35)'; });
       bad[0].focus();
-      err.textContent = EN ? 'Please fill in a valid name, phone and email' + (isTrip ? ' and accept the terms' : '')
-                           : 'נא למלא שם, טלפון ואימייל תקינים' + (isTrip ? ' ולאשר את התנאים' : '');
+      err.textContent = EN ? 'Please fill in a valid name, phone and email' + (isTrip ? ', accept the terms and confirm the deposit payment' : '')
+                           : 'נא למלא שם, טלפון ואימייל תקינים' + (isTrip ? ', לאשר את התנאים ולאשר ששולמו דמי הרישום' : '');
       return;
     }
     var d = { page: SLUG, lang: EN ? 'en' : 'he', name: name, phone: phone, email: email,
               consent: E.consent && E.consent.checked ? '1' : '0' };
-    if (isTrip) { d.count = E.count.value; d.notes = E.notes ? E.notes.value.trim() : ''; }
+    if (isTrip) { d.count = E.count.value; d.notes = E.notes ? E.notes.value.trim() : '';
+      if (E.payer) d.notes = (EN ? 'Bit payer: ' : 'שולם בביט ע"י: ') + E.payer.value.trim() + (d.notes ? ' | ' + d.notes : ''); }
     else {
       var ch = f.querySelector('.chip[aria-pressed=true]');
       d.interest = ch ? ch.textContent.trim() : '';
@@ -238,6 +241,30 @@
     if (C.kind === 'deals') { var x = cardsFrom(b.deals); mount({ cards: x.cards, feat: x.feat }, true); }
     else { applyOverrides(); if (C.home) fillFeatured(b.featured); }
   }
+
+  /* ---------- trips with a deposit: the payment step is part of the registration ---------- */
+  function injectPay(d) {
+    if (!d || !d.payUrl) return;
+    var f = document.querySelector('form'); if (!f || f.querySelector('.paystep') || !f.elements.count) return;
+    var amt = d.payAmount || '', due = d.balanceDue || '';
+    var T = EN ? { s1: 'Step 1 · Pay the ' + amt + ' registration deposit', n: 'Registration is not valid without it. The rest of the trip payment is due by ' + due + '.', b: 'Pay ' + amt + ' with Bit', s2: 'Step 2 · Your details', pl: 'Name and phone used for the Bit payment', pc: 'I paid the ' + amt + ' registration deposit via Bit', foot: 'Your place is confirmed once Rachel sees the deposit.' }
+                 : { s1: 'שלב 1 · תשלום דמי רישום ' + amt, n: 'ללא תשלום דמי הרישום ההרשמה אינה תקפה. יתרת התשלום על הטיול עד ' + due + '.', b: 'לתשלום ' + amt + ' ב-Bit', s2: 'שלב 2 · הפרטים שלכם', pl: 'שם וטלפון שבהם בוצע התשלום בביט', pc: 'שילמתי את דמי הרישום (' + amt + ') בביט', foot: 'המקום שלכם מאושר לאחר שרחל רואה את התשלום.' };
+    var box = document.createElement('div'); box.className = 'paystep';
+    box.style.cssText = 'border:2px solid #B08A4E;background:#FBF8F2;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:start';
+    box.innerHTML = '<div style="font-weight:800;font-size:19px;color:#1B2A30">' + esc(T.s1) + '</div><div style="font-size:15.5px;color:#24424C">' + esc(T.n) + '</div>' +
+      '<a href="' + esc(d.payUrl) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;background:#1B2A30;color:#FBF8F2;font-weight:700;font-size:18px;text-decoration:none">' + esc(T.b) + '</a>';
+    var h = f.querySelector('h3'); var step2 = document.createElement('div');
+    step2.style.cssText = 'font-weight:800;font-size:19px;color:#1B2A30;margin-top:4px'; step2.textContent = T.s2;
+    if (h) { h.after(box); box.after(step2); } else { f.prepend(step2); f.prepend(box); }
+    var cons = f.querySelector('input[name=consent]'); var cl = cons && cons.closest('label'); var inpStyle = f.querySelector('input[name=name]').getAttribute('style');
+    var pl = document.createElement('label'); pl.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:600';
+    pl.innerHTML = esc(T.pl) + '<input type="text" name="payer" style="' + inpStyle + '">';
+    var pc = document.createElement('label'); pc.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:15.5px;color:#24424C;font-weight:700';
+    pc.innerHTML = '<input type="checkbox" name="paid" style="width:20px;height:20px;margin:3px 0 0;accent-color:#1B2A30"><span>' + esc(T.pc) + '</span>';
+    if (cl) { cl.before(pl); cl.before(pc); } else { f.appendChild(pl); f.appendChild(pc); }
+    var btn = f.querySelector('[data-on=send]'); var p = btn && btn.nextElementSibling;
+    if (p && p.tagName === 'P') p.textContent = T.foot;
+  }
   function boot() {
     if (!API) return;
     if (C.kind === 'trip' || C.kind === 'event') {
@@ -250,6 +277,7 @@
           if (C.over) data = Object.assign({}, data, C.over[EN ? 'en' : 'he'] || {});
           var props = {}; props[C.kind === 'trip' ? 'trip' : 'ev'] = data;
           mount(props, false);
+          if (C.kind === 'trip') injectPay(data);
           if (data && data.title) document.title = data.title + ' – See Shore Travel';
         }).catch(function () {});
       return;
