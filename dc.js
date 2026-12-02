@@ -265,6 +265,23 @@
     var btn = f.querySelector('[data-on=send]'); var p = btn && btn.nextElementSibling;
     if (p && p.tagName === 'P') p.textContent = T.foot;
   }
+
+  /* ---------- trips: registration and cancellation terms inside the form ---------- */
+  function injectTerms(d) {
+    if (!d || !d.terms || !d.terms.length) return;
+    var f = document.querySelector('form'); if (!f || f.querySelector('.terms') || !f.elements.count) return;
+    var det = document.createElement('details'); det.className = 'terms'; det.id = 'terms';
+    det.style.cssText = 'border:1px solid rgba(27,42,48,.18);border-radius:16px;padding:14px 16px;background:#FBF8F2;font-size:15.5px;color:#24424C';
+    det.innerHTML = '<summary style="cursor:pointer;font-weight:800;color:#1B2A30">' + esc(d.termsTitle || (EN ? 'Registration and cancellation terms' : 'תנאי הרשמה וביטול')) + '</summary>' +
+      '<ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px">' + d.terms.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      (d.termsUrl ? '<a href="' + esc(d.termsUrl) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#8A6A2F;font-weight:700">' + esc(d.termsMore || '') + '</a>' : '');
+    var cons = f.querySelector('input[name=consent]'); var cl = cons && cons.closest('label');
+    if (cl) cl.before(det); else f.appendChild(det);
+    if (cl) cl.querySelectorAll('a[href="#register"]').forEach(function (a) {
+      a.setAttribute('href', '#terms');
+      a.addEventListener('click', function (e) { e.preventDefault(); det.open = true; det.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    });
+  }
   function boot() {
     if (!API) return;
     if (C.kind === 'trip' || C.kind === 'event') {
@@ -277,7 +294,7 @@
           if (C.over) data = Object.assign({}, data, C.over[EN ? 'en' : 'he'] || {});
           var props = {}; props[C.kind === 'trip' ? 'trip' : 'ev'] = data;
           mount(props, false);
-          if (C.kind === 'trip') injectPay(data);
+          if (C.kind === 'trip') { injectPay(data); injectTerms(data); }
           if (data && data.title) document.title = data.title + ' – See Shore Travel';
         }).catch(function () {});
       return;
